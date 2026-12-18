@@ -25,3 +25,14 @@ src/main/java/io/github/claydcomer/pokedex
 | `trainer`     | Seen/caught tracking and team building per authenticated trainer                                | DynamoDB         |
 | `achievement` | Listens for trainer events (e.g. `PokemonCaught`) and awards achievements                       | DynamoDB         |
 | `shared`      | Cross-cutting helpers used by several modules; kept deliberately small                          | —                |
+
+## Testing
+Tests sit next to the code they cover (same feature package under `src/test/java`). The class name suffix decides how a test runs:
+
+| Suffix      | Kind              | Plugin   | Runs with         | Use for                                                    |
+|-------------|-------------------|----------|-------------------|------------------------------------------------------------|
+| `*Test`     | Unit / slice test | Surefire | `./mvnw test`     | Plain Java logic, `@WebMvcTest` / `@DataJpaTest` slices    |
+| `*IT`       | Integration test  | Failsafe | `./mvnw verify`   | Full `@SpringBootTest` context, real HTTP, Testcontainers  |
+
+`./mvnw verify` runs both and writes a single coverage report merged from unit and integration runs to
+`target/site/jacoco/index.html`.

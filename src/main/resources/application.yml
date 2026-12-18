@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: pokedex
+  mvc:
+    problemdetails:
+      enabled: true          # Spring MVC exceptions return RFC 9457 application/problem+json
+  web:
+    error:
+      whitelabel:
+        enabled: false
